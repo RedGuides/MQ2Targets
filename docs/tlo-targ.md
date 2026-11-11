@@ -10,9 +10,9 @@ Holds a much more interesting datatype of the same name.
 
 ## Forms
 <!--tlo-forms-start-->
-### {{ renderMember(type='Targ', name='Targ') }}
-
-:   Returns "TRUE" if loaded
+/// member | Targ Targ
+Returns "TRUE" if loaded
+///
 
 <!--tlo-forms-end-->
 

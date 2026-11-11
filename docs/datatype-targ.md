@@ -10,17 +10,17 @@ Returns information on the spawns detected in MQ2Targets.
 
 ## Members
 <!--dt-members-start-->
-### {{ renderMember(type='spawn', name='Spawn', params='name/#') }}
+/// member | spawn Spawn[name/#]
+Access spawn information for the specified [spawn search](../macroquest/reference/general/spawn-search.md) or index.
+///
 
-:   Access spawn information for the specified [spawn search](../macroquest/reference/general/spawn-search.md) or index.
+/// member | int Count
+Return number of entries on the watch list starting at 1.
+///
 
-### {{ renderMember(type='int', name='Count') }}
-
-:   Return number of entries on the watch list starting at 1.
-
-### {{ renderMember(type='int', name='Priority', params='name/#') }}
-
-:   The priority of the spawn (via index or [spawn search](../macroquest/reference/general/spawn-search.md)). If nothing assigned, default is -1.
+/// member | int Priority[name/#]
+The priority of the spawn (via index or [spawn search](../macroquest/reference/general/spawn-search.md)). If nothing assigned, default is -1.
+///
 
 <!--dt-members-end-->
 
