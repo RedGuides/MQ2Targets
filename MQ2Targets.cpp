@@ -150,6 +150,7 @@ DWORD nFontSize = FONTSIZE;
 bool bEQHasFocus = true;
 time_t g_timerSeconds;
 time_t g_timerOneSecond;
+PSPAWNINFO g_pRemovingSpawn = nullptr;   // spawn being removed right now, it is still in the game's spawn list
 
 CRITICAL_SECTION g_csTargetSection;
 
@@ -706,7 +707,7 @@ void DisplayHUDTarget(TargetEntryFloat& targInfo, DWORD X, DWORD Y, DWORD color)
 		}
 
 		// replace "${Target." with "${Spawn[<spawnid>]."
-		CHAR szSpawnID[20] = { 0 };
+		CHAR szSpawnID[32] = { 0 };
 		sprintf_s(szSpawnID, "${Spawn[%d].", theTarget->SpawnID);
 		if (find_substr(result, "${Target.") != -1)
 		{
@@ -789,7 +790,10 @@ PLUGIN_API void OnRemoveSpawn(PSPAWNINFO pSpawn)
 
 		CleanHUDTargets();
 
+		// The game frees this spawn after we return, so it can't go back in the lists
+		g_pRemovingSpawn = pSpawn;
 		CheckTargets();
+		g_pRemovingSpawn = nullptr;
 
 		// if it's in the notify list, update its text
 		if (pSpawn) {
@@ -2334,7 +2338,7 @@ int FindMatchingSpawns(MQSpawnSearch* pSearchSpawn, SPAWNINFO* pOrigin, bool bNo
 
 	while (pSpawn)
 	{
-		if (pSpawn != pOrigin && SpawnMatchesSearch(pSearchSpawn, pOrigin, pSpawn))
+		if (pSpawn != pOrigin && pSpawn != g_pRemovingSpawn && SpawnMatchesSearch(pSearchSpawn, pOrigin, pSpawn))
 		{
 			bool bAlreadyInThere = false;
 			// see if it's already in our list.  If so, don't add it again
@@ -2669,7 +2673,7 @@ void PopupNotifyTarget()
 	struct tm currentTime;
 	CHAR strTimeBuffer[MAX_STRING] = { 0 };
 	CHAR outText[MAX_STRING] = { 0 };
-	CHAR szSpawnID[20] = { 0 };
+	CHAR szSpawnID[32] = { 0 };
 	NotificationsStruct tNotify;
 
 	if (!g_NotifySpawns.empty())
